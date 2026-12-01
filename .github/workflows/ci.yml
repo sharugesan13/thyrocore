@@ -25,6 +25,8 @@ jobs:
           pip install ./backend pytest pytest-asyncio httpx
       - name: Run syntax check and pytest suite
         working-directory: backend
+        env:
+          PYTHONPATH: .
         run: |
           python -m compileall app ../ml_pipelines
           pytest -v
