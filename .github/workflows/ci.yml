@@ -15,15 +15,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install system dependencies for OCR & PDF export
+      - name: Install Ubuntu libraries for WeasyPrint & Tesseract
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends tesseract-ocr libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 libffi-dev shared-mime-info
-      - name: Install backend dependencies
+      - name: Install backend dependencies from pyproject.toml
         run: |
           pip install --upgrade pip
-          pip install ./backend pytest httpx
-      - name: Run syntax check and pytest suite
+          pip install ./backend pytest pytest-asyncio httpx
+      - name: Run syntax verification and pytest suite
         env:
           PYTHONPATH: backend
         run: |
@@ -38,7 +38,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Install and verify Next.js frontend
+      - name: Install and build Next.js frontend
         working-directory: frontend
         run: |
           npm ci || npm install
