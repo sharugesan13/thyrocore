@@ -26,7 +26,7 @@ jobs:
       - name: Run syntax check and pytest suite
         working-directory: backend
         env:
-          PYTHONPATH: .
+          PYTHONPATH: ".:.."
         run: |
           python -m compileall app ../ml_pipelines
           pytest -v
