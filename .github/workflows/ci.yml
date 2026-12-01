@@ -23,7 +23,7 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install ./backend pytest pytest-asyncio httpx
-      - name: Run syntax check and pytest suite
+      - name: Run syntax verification and pytest suite
         env:
           PYTHONPATH: backend
         run: |
