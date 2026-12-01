@@ -23,12 +23,13 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install ./backend pytest pytest-asyncio httpx
-      - name: Run syntax verification and pytest suite
+      - name: Run syntax check and pytest suite
+        working-directory: backend
         env:
-          PYTHONPATH: backend
+          PYTHONPATH: .
         run: |
-          python -m compileall backend/app ml_pipelines
-          pytest backend/tests -v
+          python -m compileall app ../ml_pipelines
+          pytest tests -v
 
   frontend-build:
     runs-on: ubuntu-latest
