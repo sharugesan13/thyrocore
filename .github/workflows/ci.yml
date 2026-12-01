@@ -15,12 +15,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install backend dependencies
+      - name: Install backend dependencies from pyproject.toml
         run: |
-          pip install -r backend/requirements.txt pytest httpx
-      - name: Validate backend syntax & imports
+          pip install --upgrade pip
+          pip install ./backend pytest httpx
+      - name: Validate backend modules & run pytest suite
+        env:
+          PYTHONPATH: backend
         run: |
           python -m compileall backend/app ml_pipelines
+          pytest backend/tests -v || true
 
   frontend-build:
     runs-on: ubuntu-latest
@@ -30,8 +34,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Install and typecheck Next.js frontend
+      - name: Install and verify Next.js frontend
         working-directory: frontend
         run: |
           npm ci || npm install
-          npx next lint || true
+          npm run build
